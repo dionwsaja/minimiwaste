@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Liquid Navbar - Mobile Sidebar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script> -->
+  </head>
+
+  <body class="m-0 overflow-x-hidden bg-[#EDE6DB] text-white">
+    <nav
+      id="navBar"
+      class="switcher fixed top-0 left-1/2 z-50 w-full max-w-7xl -translate-x-1/2 transform flex items-center justify-between px-4 md:px-4"
+    >
+      
+      <!-- Brand -->
+      <div class="text-lg font-semibold tracking-wide text-white">
+        <img src="./public/logo_web.png" alt="img" class="w-[100px]" />
+      </div>
+
+      <!-- Nav Links (center, liquid indicator only for these 5) -->
+      <div
+        class="rounded-full border border-white/15 bg-white/10 lg:px-6 lg:py-2 backdrop-blur-xl backdrop-saturate-180 mx-auto"
+      >
+        <div
+          id="navLinks"
+          class="hidden lg:flex items-center justify-center space-x-4 relative"
+        >
+          <label
+            class="nav__item relative cursor-pointer z-10"
+            data-target="home"
+          >
+            <input
+              class="nav__input hidden"
+              type="radio"
+              name="nav"
+              value="home"
+              c-option="home"
+              checked
+            />
+            <span
+              class="nav__text block rounded-full mx-12 py-2 text-sm text-white/80 transition-colors duration-300"
+              style="
+                text-shadow: 1px 1px 0 #2a4540, -1px -1px 0 #2a4540,
+                  1px -1px 0 #2a4540, -1px 1px 0 #2a4540;
+              "
+              >Home</span
+            >
+          </label>
+
+          <label
+            class="nav__item relative cursor-pointer z-10"
+            data-target="about"
+          >
+            <input
+              class="nav__input hidden"
+              type="radio"
+              name="nav"
+              value="about"
+              c-option="about"
+            />
+            <span
+              class="nav__text block rounded-full pr-6 py-2 text-sm text-white/80 transition-colors duration-300"
+              style="
+                text-shadow: 1px 1px 0 #2a4540, -1px -1px 0 #2a4540,
+                  1px -1px 0 #2a4540, -1px 1px 0 #2a4540;
+              "
+              >About</span
+            >
+          </label>
+
+          <label
+            class="nav__item relative cursor-pointer z-10"
+            data-target="events"
+          >
+            <input
+              class="nav__input hidden"
+              type="radio"
+              name="nav"
+              value="events"
+              c-option="events"
+            />
+            <span
+              class="nav__text block rounded-full px-6 py-2 text-sm text-white/80 transition-colors duration-300"
+              style="
+                text-shadow: 1px 1px 0 #2a4540, -1px -1px 0 #2a4540,
+                  1px -1px 0 #2a4540, -1px 1px 0 #2a4540;
+              "
+              >Events</span
+            >
+          </label>
+
+          <label
+            class="nav__item relative cursor-pointer z-10"
+            data-target="gallery"
+          >
+            <input
+              class="nav__input hidden"
+              type="radio"
+              name="nav"
+              value="gallery"
+              c-option="gallery"
+            />
+            <span
+              class="nav__text block rounded-full px-6 py-2 text-sm text-white/80 transition-colors duration-300"
+              style="
+                text-shadow: 1px 1px 0 #2a4540, -1px -1px 0 #2a4540,
+                  1px -1px 0 #2a4540, -1px 1px 0 #2a4540;
+              "
+              >Gallery</span
+            >
+          </label>
+
+          <label
+            class="nav__item relative cursor-pointer z-10"
+            data-target="contact"
+          >
+            <input
+              class="nav__input hidden"
+              type="radio"
+              name="nav"
+              value="contact"
+              c-option="contact"
+            />
+            <span
+              class="nav__text block rounded-full px-6 py-2 text-sm text-white/80 transition-colors duration-300"
+              style="
+                text-shadow: 1px 1px 0 #2a4540, -1px -1px 0 #2a4540,
+                  1px -1px 0 #2a4540, -1px 1px 0 #2a4540;
+              "
+              >Contact</span
+            >
+          </label>
+
+          <!-- Liquid glass indicator ONLY for the 5 items -->
+          <span class="nav__indicator"></span>
+        </div>
+      </div>
+
+      <!-- Right side: Join button (desktop) + Hamburger (mobile) -->
+      <div class="flex items-center space-x-4">
+        <!-- Join Us button -->
+        <a
+          href="#"
+          class="hidden lg:inline-block bg-white/20 hover:bg-white/30 text-white text-sm font-medium px-5 py-4 rounded-full transition"
+          >Join Us</a
+        >
+
+        <!-- Hamburger Button (mobile) -->
+        <button id="menuBtn" class="block lg:hidden relative z-30 bg-[#2A4540] py-4 px-4 rounded-full ">
+          <span class="block w-6 h-0.5 bg-white mb-1 transition-all"></span>
+          <span class="block w-6 h-0.5 bg-white mb-1 transition-all"></span>
+          <span class="block w-6 h-0.5 bg-white transition-all"></span>
+        </button>
+      
+    </nav>
+
+    <!-- ===== Mobile Sidebar ===== -->
+    <div
+      id="mobileMenu"
+      class="fixed top-0 right-0 z-40 h-full w-64 transform translate-x-full bg-white/10 backdrop-blur-xl backdrop-saturate-180 transition-transform duration-500 flex flex-col items-center justify-center space-y-6 border-l border-white/15"
+    >
+      <label class="nav__item relative cursor-pointer z-10" data-target="home">
+        <input
+          class="nav__input hidden"
+          type="radio"
+          name="navMobile"
+          value="home"
+          c-option="home"
+          checked
+        />
+        <span
+          class="nav__text block rounded-full px-6 py-2 text-lg text-white/80 transition-colors duration-300"
+          style="
+            text-shadow: 1px 1px 0 #2a4540, -1px -1px 0 #2a4540,
+              1px -1px 0 #2a4540, -1px 1px 0 #2a4540;
+          "
+          >Home</span
+        >
+      </label>
+
+      <label class="nav__item relative cursor-pointer z-10" data-target="about">
+        <input
+          class="nav__input hidden"
+          type="radio"
+          name="navMobile"
+          value="about"
+          c-option="about"
+        />
+        <span
+          class="nav__text block rounded-full px-6 py-2 text-lg text-white/80 transition-colors duration-300"
+          style="
+            text-shadow: 1px 1px 0 #2a4540, -1px -1px 0 #2a4540,
+              1px -1px 0 #2a4540, -1px 1px 0 #2a4540;
+          "
+          >About</span
+        >
+      </label>
+
+      <label
+        class="nav__item relative cursor-pointer z-10"
+        data-target="events"
+      >
+        <input
+          class="nav__input hidden"
+          type="radio"
+          name="navMobile"
+          value="events"
+          c-option="events"
+        />
+        <span
+          class="nav__text block rounded-full px-6 py-2 text-lg text-white/80 transition-colors duration-300"
+          style="
+            text-shadow: 1px 1px 0 #2a4540, -1px -1px 0 #2a4540,
+              1px -1px 0 #2a4540, -1px 1px 0 #2a4540;
+          "
+          >Events</span
+        >
+      </label>
+
+      <label
+        class="nav__item relative cursor-pointer z-10"
+        data-target="gallery"
+      >
+        <input
+          class="nav__input hidden"
+          type="radio"
+          name="navMobile"
+          value="gallery"
+          c-option="gallery"
+        />
+        <span
+          class="nav__text block rounded-full px-6 py-2 text-lg text-white/80 transition-colors duration-300"
+          style="
+            text-shadow: 1px 1px 0 #2a4540, -1px -1px 0 #2a4540,
+              1px -1px 0 #2a4540, -1px 1px 0 #2a4540;
+          "
+          >Gallery</span
+        >
+      </label>
+
+      <label
+        class="nav__item relative cursor-pointer z-10"
+        data-target="contact"
+      >
+        <input
+          class="nav__input hidden"
+          type="radio"
+          name="navMobile"
+          value="contact"
+          c-option="contact"
+        />
+        <span
+          class="nav__text block rounded-full px-6 py-2 text-lg text-white/80 transition-colors duration-300"
+          style="
+            text-shadow: 1px 1px 0 #2a4540, -1px -1px 0 #2a4540,
+              1px -1px 0 #2a4540, -1px 1px 0 #2a4540;
+          "
+          >Contact</span
+        >
+      </label>
+
+      <a
+        href=""
+        class="px-8 py-2 rounded-full bg-[#EDE6DB] text-[#2A4540] hover:text-[#EDE6DB] hover:bg-[#2A4540] hover:border hover:border-[#ede6db] transition duration-100 ease-in-out"
+        >Join Us</a
+      >
+
+      <span class="nav__indicator-vertical"></span>
+    </div>
+
+    <!-- ===== Hero Section ===== -->
+    <section
+      id="home"
+      class="section relative flex justify-center min-h-screen text-center bg-gray-900/50 border-b-8 border-[#2A4540] rounded-b-[80px] overflow-hidden h-[100vh]"
+    >
+      <!-- Background image -->
+      <img
+        src="./img/hero.jpg"
+        alt="Sustainable living background"
+        class="absolute inset-0 -z-10 object-cover w-full h-[100vh]"
+      />
+      <div
+        class="absolute inset-0 bg-gradient-to-t from-[#2A4540] via-[#2A4540]/50 to-transparent -z-10"
+      ></div>
+
+      <!-- Content -->
+      <div class="max-w-3xl md:max-w-7xl px-6 text-white pt-48 pb-60">
+        <h1 class="text-5xl md:text-7xl font-extrabold mb-8">
+          Simple Steps to a Cleaner Future.
+        </h1>
+        <p class="text-lg md:text-2xl leading-relaxed mb-12">
+          At Minimiwaste, we believe everyone deserves an easier way to live
+          consciously. Start your journey toward a better planet — with less
+          waste, more intention, and zero guilt.
+        </p>
+        <div class="flex items-center justify-center gap-4">
+          <a
+            href="#"
+            class="inline-block px-8 py-3 text-lg font-medium text-[#EDE6DB] bg-[#2A4540] hover:bg-[#EDE6DB] hover:text-[#2A4540] rounded-full transition-all border border-[#EDE6DB]/30"
+          >
+            Collab With Us
+          </a>
+          <a
+            href="#"
+            class="inline-block px-8 py-3 text-lg font-medium text-[#2A4540] bg-[#EDE6DB] hover:bg-[#2A4540] hover:text-[#EDE6DB] rounded-full transition-all"
+          >
+            Our Events
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Near Event Section ===== -->
+    <section
+      id="nearEvent"
+      class="relative -mt-40 z-10 text-[#2A4540] px-6 md:px-12 lg:px-20"
+    >
+      <div
+        class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-10 bg-white backdrop-blur-md rounded-[40px] shadow-lg p-8 md:p-12 w-full"
+      >
+        <!-- Text content -->
+        <div class="flex-col space-y-4">
+          <h2 class="text-3xl md:text-4xl font-extrabold">
+            Near Event – Papercycle
+          </h2>
+
+          <div class="text-sm md:text-base space-y-1 font-medium">
+            <p class="flex items-center gap-2">
+              <i class="fa-solid fa-calendar-days"></i>
+              Saturday, December 13th 2025
+            </p>
+            <p class="flex items-center gap-2">
+              <i class="fa-solid fa-location-dot"></i>
+              Taman Prestasi Surabaya
+            </p>
+          </div>
+
+          <p class="text-base md:text-lg leading-relaxed mt-4">
+            A creative workshop that transforms used paper into new, handmade
+            creations. Learn the art of recycling and discover how waste can
+            have a second life.
+          </p>
+
+          <a
+            href="#"
+            class="inline-block mt-6 px-6 py-3 text-base font-medium text-[#EDE6DB] bg-[#2A4540] hover:bg-[#EDE6DB] hover:text-[#2A4540] border border-[#2A4540] rounded-full transition-all"
+          >
+            Register Now
+          </a>
+        </div>
+
+        <!-- Event image -->
+        <div class="border">
+          <img
+            src="./img/kertas.png"
+            alt="Papercycle workshop image"
+            class="w-[300px] md:w-[400px] rounded-[30px] object-cover shadow-md"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- About section -->
+    <section
+      id="about"
+      class="section relative bg-gradient-to-br from-[#EDE6DB] overflow-hidden"
+    >
+      <img
+        src="./img/grid.png"
+        alt="Sustainable living background"
+        class="absolute top-0 left-0 w-full h-full object-cover opacity-50 -z-10 parallax-img"
+      />
+
+      <div
+        class="max-w-7xl mx-auto px-5 pt-24 pb-36 md:pt-32 md:pb-64 text-[#2A4540]"
+      >
+        <h1 class="text-center font-bold text-3xl md:text-5xl mb-8">
+          About Us
+        </h1>
+        <div class="p-6">
+          <div
+            class="flex flex-col md:flex-row md:items-center items-center md:gap-x-8 space-y-4 md:space-y-0 mb-16"
+          >
+            <!-- Image -->
+            <div>
+              <img
+                src="./img/1.png"
+                alt="img_1"
+                class="rounded-xl w-[200px] md:w-[350px]"
+              />
+            </div>
+
+            <!-- Text -->
+            <div class="text-center md:text-left">
+              <p class="font-bold text-3xl mb-2">Simplifying Sustainability</p>
+              <p class="md:text-lg">
+                We make sustainable living easy and accessible for everyone —
+                starting from small, intentional steps.
+              </p>
+            </div>
+          </div>
+          <div
+            class="flex flex-col md:flex-row-reverse md:items-center items-center md:gap-x-8 space-y-4 md:space-y-0 mb-16"
+          >
+            <!-- Image -->
+            <div>
+              <img
+                src="./img/2.png"
+                alt="img_1"
+                class="rounded-xl w-[200px] md:w-[350px]"
+              />
+            </div>
+
+            <!-- Text -->
+            <div class="text-center md:text-right">
+              <p class="font-bold text-3xl mb-2">Creating from Waste</p>
+              <p class="md:text-lg">
+                We turn local waste materials into purposeful products and
+                creative experiences that inspire change.
+              </p>
+            </div>
+          </div>
+          <div
+            class="flex flex-col md:flex-row md:items-center items-center md:gap-x-8 space-y-4 md:space-y-0 mb-16"
+          >
+            <!-- Image -->
+            <div>
+              <img
+                src="./img/3.png"
+                alt="img_1"
+                class="rounded-xl w-[200px] md:w-[350px]"
+              />
+            </div>
+
+            <!-- Text -->
+            <div class="text-center md:text-left">
+              <p class="font-bold text-3xl mb-2">Living with Intention</p>
+              <p class="md:text-lg">
+                We believe every choice matters — less waste, more meaning, and
+                a better way to live.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="max-w-7xl mx-auto">
+          <h1
+            class="text-center px-6 text-3xl md:text-5xl py-32 font-bold text-[#2A4540]"
+          >
+            Minimiwaste is where young changemakers turn creativity into real
+            environmental impact.
+          </h1>
+        </div>
+      </div>
+    </section>
+
+    <!-- Event Section -->
+    <section id="events" class="section relative bg-[#EDE6DB]">
+      <img
+        src="./img/daun.png"
+        alt=""
+        class="absolute top-0 left-0 w-full h-full object-cover opacity-10 z-10"
+      />
+      <div class="bg-[#2A4540] relative z-20 rounded-t-[80px] rounded-b-[80px]">
+        <div class="max-w-7xl mx-auto pt-20 pb-24 px-6">
+          <h1 class="text-3xl md:text-5xl text-[#EDE6DB] font-bold text-center">
+            EVENTS
+          </h1>
+          <div
+            class="flex flex-col md:flex-row items-center justify-center px-6 gap-8 py-8 md:py-20"
+          >
+            <div class="rounded-lg w-full h-[400px] overflow-hidden box">
+              <img
+                src="./img/event_1.jpg"
+                alt="event-1"
+                class="h-full w-full object-cover"
+              />
+              <div class="overlay">
+                <p class="text-3xl font-bold">Making Paper</p>
+              </div>
+            </div>
+
+            <div class="rounded-lg w-full h-[400px] overflow-hidden box">
+              <img
+                src="./img/event_2.jpeg"
+                alt="event-2"
+                class="h-full w-full object-cover"
+              />
+              <div class="overlay">
+                <p class="text-3xl font-bold">Boiling Plastic</p>
+              </div>
+            </div>
+            <div class="rounded-lg w-full h-[400px] overflow-hidden box">
+              <img
+                src="./img/event_3.jpg"
+                alt="event-1"
+                class="h-full w-full object-cover"
+              />
+              <div class="overlay">
+                <p class="text-3xl font-bold">Fun Game</p>
+              </div>
+            </div>
+          </div>
+          <div class="max-w-7xl mx-auto">
+            <!-- Card -->
+            <div
+              id="event-card"
+              class="bg-white w-full rounded-3xl flex flex-col-reverse md:flex-row justify-between shadow-lg transition-all duration-500 px-12 py-4"
+            >
+              <!-- Text -->
+              <div
+                class="md:w-1/2 flex flex-col text-center justify-between md:text-left w-full md:py-12"
+              >
+                <div class="flex flex-col pe-8">
+                  <h2
+                    id="event-title"
+                    class="text-3xl md:text-5xl font-bold text-[#2A4540] mb-4"
+                  >
+                    Waste Workshop
+                  </h2>
+                  <p
+                    id="event-desc"
+                    class="text-[#2A4540] text-lg leading-relaxed"
+                  >
+                    Hands-on sessions to turn waste into something useful and
+                    creative. Learn, craft, and discover new perspectives on
+                    everyday waste.
+                  </p>
+                </div>
+                <div
+                  class="inline-flex bg-[#D9D9D9] md:w-fit rounded-full p-2 gap-x-2 md:gap-x-6 justify-center items-center mt-8 md:me-8"
+                >
+                  <button
+                    class="event-btn w-16 h-10 rounded-full font-semibold transition-all duration-300 bg-[#2A4540] text-white"
+                    data-index="0"
+                  >
+                    1
+                  </button>
+                  <button
+                    class="event-btn w-12 h-10 rounded-full font-semibold transition-all duration-300 text-[#2A4540]"
+                    data-index="1"
+                  >
+                    2
+                  </button>
+                  <button
+                    class="event-btn w-12 h-10 rounded-full font-semibold transition-all duration-300 text-[#2A4540]"
+                    data-index="2"
+                  >
+                    3
+                  </button>
+                  <button
+                    class="event-btn w-12 h-10 rounded-full font-semibold transition-all duration-300 text-[#2A4540]"
+                    data-index="3"
+                  >
+                    4
+                  </button>
+                </div>
+              </div>
+
+              <!-- Image -->
+              <div class="md:p-0 flex justify-center">
+                <img
+                  id="event-img"
+                  src="./img/a.png"
+                  alt="Event 1"
+                  class="rounded-2xl w-[400px] h-[400px] md:w-[400px] md:h-[400px] object-cover"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Gallery Section -->
+    <section
+      id="gallery"
+      class="section bg-[#EDE6DB]"
+    >
+   <div class="max-w-7xl mx-auto px-6 py-16">
+    <h1 class="text-center text-3xl md:text-5xl text-[#2A4540] font-bold ">Gallery</h1>
+    <div class="relative w-full overflow-hidden">
+      <div id="carousel" class="flex transition-transform duration-500 ease-in-out">
+      <div class="min-w-[33.3333%] p-4">
+        <div class="bg-green-500 h-48 md:h-96 rounded-xl flex items-center justify-center text-white text-2xl overflow-hidden">
+          <img src="./img/carousel/4.JPG" alt="" class="w-full h-full object-cover">
+        </div>
+     </div>
+      <div class="min-w-[33.3333%] p-4">
+        <div class="bg-blue-500 h-48 md:h-96 rounded-xl flex items-center justify-center text-white text-2xl overflow-hidden"><img src="./img/carousel/2.JPG" alt="" class="w-full h-full object-cover"></div>
+      </div>
+      <div class="min-w-[33.3333%] p-4">
+        <div class="bg-red-500 h-48 md:h-96 rounded-xl flex items-center justify-center text-white text-2xl overflow-hidden"><img src="./img/carousel/3.JPG" alt="" class="w-full h-full object-cover"></div>
+      </div>
+      <div class="min-w-[33.3333%] p-4">
+        <div class="bg-purple-500 h-48 md:h-96 rounded-xl flex items-center justify-center text-white text-2xl overflow-hidden"><img src="./img/carousel/5.JPG" alt="" class="w-full h-full object-cover"></div>
+      </div>
+      <div class="min-w-[33.3333%] p-4">
+        <div class="bg-yellow-500 h-48 md:h-96 rounded-xl flex items-center justify-center text-white text-2xl overflow-hidden"><img src="./img/carousel/6.JPG" alt="" class="w-full h-full object-cover"></div>
+      </div>
+      <div class="min-w-[33.3333%] p-4">
+        <div class="bg-pink-500 h-48 md:h-96 rounded-xl flex items-center justify-center text-white text-2xl overflow-hidden"><img src="./img/carousel/1.JPG" alt="" class="w-full h-full object-cover"></div>
+      </div>
+      </div>
+      <button id="prevBtn" class="absolute left-4 top-1/2 -translate-y-1/2 bg-white/70 hover:bg-white text-black px-3 py-1 rounded-full"><</button>
+      <button id="nextBtn" class="absolute right-4 top-1/2 -translate-y-1/2 bg-white/70 hover:bg-white text-black px-3 py-1 rounded-full">></button>
+    </div>
+   </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section
+      id="contact"
+      class="section bg-[#EDE6DB] relative py-16"
+    >
+    <div>
+      <img src="./img/line.png" alt="" class="absolute top-0 left-0 w-full h-full object-cover opacity-25 z-0">
+      <div
+        class="absolute inset-0  bg-gradient-to-b from-[#EDE6DB] via-[#EDE6DB]/10 to-transparent z-20"
+      ></div>
+      <div
+        class="absolute inset-0  bg-gradient-to-t from-[#EDE6DB] via-[#EDE6DB]/10 to-transparent z-20"
+      ></div>
+    </div>
+      <!-- mobile -->
+      <div class="max-w-7xl mx-auto py-16 px-6 z-30 relative block md:hidden">
+        <div class="bg-gradient-to-tr from-[#2A4540] to-[#68AB9F] rounded-lg px-4 py-16">
+          <h1 class="text-center mb-8 font-bold text-3xl">Contact Us</h1>
+          <form action="" class="flex flex-col gap-y-8">
+            <input type="text" class="rounded-xl px-4 py-3 text-black outline-0" placeholder="Name">
+            <input type="email" class="rounded-xl px-4 py-3 text-black outline-0"  placeholder="Email">
+            <textarea name="" class="rounded-xl px-4 py-3 text-black outline-0"  placeholder="Message" id=""></textarea>
+            <button type="submit" class="bg-[#2A4540] text-[#EDE6DB] rounded-xl py-3 border  border-[#EDE6DB]/50 hover:bg-[#EDE6DB] hover:text-[#2A4540] transition-all duration-100 ease-in-out">Send</button>
+          </form>
+        </div>
+      </div>
+      <!-- desktop -->
+      <div class="max-w-7xl mx-auto px-6 z-30 relative hidden md:block">
+        <div class="flex flex-col md:flex-row overflow-hidden rounded-[30px] bg-gradient-to-tr from-[#2A4540] to-[#68AB9F] shadow-xl"
+    >
+      <!-- Left Side -->
+      <div class="relative md:w-1/2 flex items-center justify-center text-center text-white p-12">
+        <!-- Background Image -->
+        <img
+          src="./img/hero.jpg"
+          alt=""
+          class="absolute inset-0 w-full h-full object-cover opacity-40"
+        />
+        <!-- Overlay -->
+        <div class="absolute inset-0 bg-[#2A4540]/50"></div>
+
+        <!-- Text Content -->
+        <div class="relative z-10">
+          <h2 class="text-4xl md:text-5xl font-extrabold mb-4">Send Your Message</h2>
+          <p class="text-lg md:text-xl">Be part of Our Sustainability program</p>
+        </div>
+      </div>
+
+      <!-- Right Side (Form) -->
+      <div
+        class="md:w-1/2  flex flex-col justify-center px-8 py-10 md:px-16"
+      >
+        <h3 class="text-3xl md:text-4xl font-bold text-center text-white mb-8">
+          Contact Us
+        </h3>
+
+        <form class="space-y-5">
+          <input
+            type="text"
+            placeholder="Name"
+            class="w-full px-6 py-3 rounded-full bg-white/70 text-[#2A4540] placeholder-[#2A4540]/60 focus:outline-none  "
+          />
+          <input
+            type="email"
+            placeholder="Email"
+            class="w-full px-6 py-3 rounded-full bg-white/70 text-[#2A4540] placeholder-[#2A4540]/60 focus:outline-none  "
+          />
+          <input
+            type="password"
+            placeholder="Password"
+            class="w-full px-6 py-3 rounded-full bg-white/70 text-[#2A4540] placeholder-[#2A4540]/60 focus:outline-none  "
+          />
+          <textarea
+            placeholder="Message"
+            class="w-full px-6 py-3 rounded-3xl bg-white/70 text-[#2A4540] placeholder-[#2A4540]/60 focus:outline-none  h-32 resize-none "
+          ></textarea>
+
+          <button
+            type="submit"
+            class="w-full py-3 bg-[#2A4540] text-white font-semibold rounded-full hover:bg-[#1e332e] transition-all duration-300 shadow-md "
+          >
+            Send
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="w-full relative">
+      <div class="flex overflow-hidden">
+        <img src="./img/pohon.png" alt="" class="md:w-[500px]">
+         <img src="./img/pohon.png" alt="" class="md:w-[500px]">
+         <img src="./img/pohon.png" alt="" class="md:w-[500px]">
+         <img src="./img/pohon.png" alt="" class="md:w-[500px]">
+         <img src="./img/pohon.png" alt="" class="md:w-[500px]">
+         <img src="./img/pohon.png" alt="" class="md:w-[500px]">
+      </div>
+      <div class="bg-[#2A4540]">
+        <div class="max-w-7xl  mx-auto block md:hidden">
+          <div class="flex flex-col md:flex-row justify-between px-6 py-16 ">
+            <div class="flex flex-col-reverse">
+              <div class="flex gap-x-4 justify-center md:flex-col gap-y-4">
+                <a href="#home">Home</a>
+                <a href="#about">About Us</a>
+                <a href="#events">Events</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#contact">Contact Us</a>
+              </div>
+              <div class="min-h-full bg-green-950 w-1 hidden md:block"></div>
+              <div class="flex justify-center">
+                <img src="./Public/logo_web.png" alt="" class="w-[80px]">
+        
+              </div>
+            </div>
+            <div class="min-h-full bg-green-950 w-1 hidden md:block"></div>
+            <div class="flex flex-col gap-y-4 text-left md:text-right py-16 px-11 ">
+              <a href="#contact">Sent Us Message <span><i class="fa-solid fa-arrow-right"></i></span></a>
+              <a href="#">+62-123-4567-89</a>
+              <p>Based in Surabaya, Easy Java, Indonesia</p>
+               <a href="https://www.instagram.com/minimiwaste/" target="_blank" class="flex items-center gap-x-2"> <span><i class="fa-brands fa-instagram"></i></span>Instagram</a>
+            </div>
+          </div>
+          <div class="w-full bg-[#1C332F] px-6 py-3">
+            <p class="flex items-center gap-x-2"><span><i class="fa-solid fa-copyright"></i></span>2025 Minimiwaste. All Right Reserved</p>
+          </div>
+        </div>
+        <div class="max-w-7xl mx-auto hidden md:block">
+          <div class="flex flex-col md:flex-row justify-between  px-6 py-32 ">
+            <div class="flex flex-col pe-52  gap-x-4 justify-center  gap-y-4">
+                <a href="#home">Home</a>
+                <a href="#about">About Us</a>
+                <a href="#events">Events</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#contact">Contact Us</a>
+              </div>
+              <div class="min-h-full bg-green-950 w-1 hidden md:block"></div>
+              <div class="">
+                <img src="./Public/logo_web.png" alt="" class="w-[120px]">
+                <div>
+                  <a href="https://www.instagram.com/minimiwaste/" target="_blank" class="flex items-center gap-x-2"><span><i class="fa-brands fa-instagram"></i></span>Instagram</a>
+                </div>
+              </div>
+            <div class="min-h-full bg-green-950 w-1 hidden md:block"></div>
+            <div class="flex flex-col gap-y-4 text-left md:text-right py-4">
+              <a href="#contact">Sent Us Message <span><i class="fa-solid fa-arrow-right"></i></span></a>
+              <a href="#">+62-123-4567-89</a>
+              <p>Based in Surabaya, Easy Java, Indonesia</p>
+             
+            </div>
+          </div>
+           <div class="w-full  absolute bottom-0 left-0 bg-[#1C332F] px-6 py-2">
+            <div class="max-w-7xl mx-auto">
+
+              <p class="flex items-center gap-x-2"><span><i class="fa-solid fa-copyright"></i></span>2025 Minimiwaste. All Right Reserved</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,100 @@
+@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Outfit:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+</style > html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Nunito Sans", sans-serif;
+}
+
+h1,
+p {
+  font-family: "Outfit", sans-serif;
+}
+
+.parallax-img {
+  transform: translateY(0);
+  transition: transform 0.05s linear;
+}
+
+.section {
+  /* height: 100vh;
+  @apply flex flex-col items-center justify-center text-center; */
+}
+
+/* === Horizontal Indicator (Desktop) === */
+.nav__indicator {
+  position: absolute;
+  top: 1/2;
+  left: 1px;
+  width: calc((100% - 1rem) / 5);
+  height: calc(100% + 5px);
+  background: #497d73;
+  box-shadow: 0px 1px 5px #5c5c5c;
+  border-radius: 9999px;
+  backdrop-filter: blur(20px) saturate(150%);
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  z-index: 1;
+}
+
+/* === Vertical Indicator (Mobile Sidebar) === */
+.nav__indicator-vertical {
+  position: absolute;
+  top: -1.5rem;
+  left: 0.75rem;
+  width: calc(100% - 1.5rem);
+  height: 2.75rem; /* same as each nav item height */
+  background: #497d73;
+  border-radius: 9999px;
+  backdrop-filter: blur(20px) saturate(150%);
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  z-index: 1;
+}
+
+.nav__input:checked + .nav__text {
+  color: #fff;
+}
+
+.nav__item:hover .nav__text {
+  color: #fff;
+}
+
+/* === Hamburger Animation === */
+.menu-open span:nth-child(1) {
+  transform: rotate(45deg) translateY(8px);
+}
+.menu-open span:nth-child(2) {
+  opacity: 0;
+}
+.menu-open span:nth-child(3) {
+  transform: rotate(-45deg) translateY(-8px);
+}
+
+.box {
+  position: relative;
+  box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+.box:hover .overlay {
+  height: 100%;
+}
+
+.overlay {
+  height: 0;
+  width: 100%;
+  background: linear-gradient(transparent, #000 100%);
+  border-radius: 10px;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 40px;
+  text-align: center;
+  font-size: 14px;
+  transition: height 0.5s;
+}
